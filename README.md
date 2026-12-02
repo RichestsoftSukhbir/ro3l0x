@@ -12,7 +12,7 @@ Run `/help` in Discord for a menu of every command.
 | 🪙 **Economy** | `/balance`, `/daily` (streak bonus), `/work`, `/pay`, `/richest`, `/coinflip`, `/slots`, `/shop view / buy / add / remove`, `/eco give / take / reset` |
 | 🎲 **Games** | `/trivia` (wins coins), `/rps` (vs bot or a friend), `/8ball`, `/roll`, `/choose`, `/counting set / off` |
 | 🏡 **Community** | `/welcome set / goodbye / test / off`, `/autorole`, `/rolemenu` (button roles), `/giveaway start / end / reroll / list`, `/poll`, `/remind me / list / cancel`, `/starboard`, `/birthday` |
-| 🛡️ **Moderation** | `/warn`, `/warnings`, `/clearwarns`, `/timeout`, `/untimeout`, `/kick`, `/ban`, `/unban`, `/purge`, `/slowmode`, `/modlog`, `/automod settings / badword-add / badword-remove / status` |
+| 🛡️ **Moderation** | `/warn`, `/warnings`, `/clearwarns`, `/timeout`, `/untimeout`, `/kick`, `/ban`, `/unban`, `/purge`, `/slowmode`, `/modlog`, **`/automod-discord setup / words / status / remove`** (Discord's built-in AutoMod: bad words, spam, mention spam, invite links, scams, links, name filter; runs on Discord even if the bot is offline), `/automod settings / badword-add / badword-remove / status` (extra bot-side filters) |
 | 🟥 **Roblox** | `/roblox verify` (ownership check), `/roblox profile / game / group`, `/roblox setup` (verified role + nicknames), `/roblox bind` (group rank → Discord role), `/roblox update` |
 | 📻 **Radio & voice** | `/radio play / search / now / volume / stop / 247` (thousands of free internet radio stations), `/tempvoice` (join-to-create rooms) |
 | 🎫 **Server tools** | `/ticket` (tickets + transcripts), `/verification` (Verify button), `/logs` (deletes, edits, joins, roles, voice, bans), `/suggest` + `/suggestions` |
@@ -63,11 +63,11 @@ That grants: View Channels, Send Messages, Embed Links, Attach Files, Read Messa
 ```bash
 nvm use
 npm install
-npm run deploy   # register slash commands (rerun after adding/changing commands)
+npm run deploy   # register slash commands globally (rerun after adding/changing commands)
 npm start
 ```
 
-Set `GUILD_ID` in `.env` to update commands instantly on one server. Leave it empty to register globally, which can take up to an hour.
+`npm run deploy` registers commands **globally**, so they work in every server; Discord can take up to an hour to show changes. While testing, `npm run deploy:dev` updates only your `GUILD_ID` server instantly. Run `npm run deploy` again before release, which also removes the test copies.
 
 ## How things work
 

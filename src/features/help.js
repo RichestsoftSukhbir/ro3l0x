@@ -51,7 +51,8 @@ const PAGES = {
       "`/timeout` `/untimeout` `/kick` `/ban` `/unban`",
       "`/purge` bulk delete • `/slowmode`",
       "`/modlog` log channel for all actions",
-      "`/automod settings` anti-spam, link filter, mention limit • `/automod badword-add|remove|status`",
+      "`/automod-discord setup` Discord's built-in AutoMod in one click (works even if I'm offline) • `/automod-discord words|status|remove`",
+      "`/automod settings` extra bot-side filters • `/automod badword-add|remove|status`",
     ],
   },
   gaming: {
